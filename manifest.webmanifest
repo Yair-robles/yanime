@@ -1,0 +1,19 @@
+{
+  "name": "Yanime",
+  "short_name": "Yanime",
+  "description": "Catalogo anime gratuito con fichas, posters y trailers.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#030611",
+  "theme_color": "#030611",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/yanime-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

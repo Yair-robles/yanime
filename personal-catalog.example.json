@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "id": "mi-anime-1",
+      "title": "Mi Anime Personal",
+      "originalTitle": "Mi Anime Personal",
+      "cover": "assets/yanime-logo.svg",
+      "banner": "assets/yanime-logo.svg",
+      "year": 2026,
+      "status": "Biblioteca personal",
+      "type": "Serie TV",
+      "genres": ["Action", "Adventure"],
+      "description": "Ejemplo de biblioteca personal. Duplica este archivo como personal-catalog.json y cambia las URLs por tus archivos o streams autorizados.",
+      "episodes": [
+        {
+          "number": 1,
+          "title": "Episodio 1",
+          "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+          "cover": "assets/yanime-logo.svg"
+        }
+      ]
+    }
+  ]
+}

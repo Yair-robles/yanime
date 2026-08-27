@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yanime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/yanime-logo.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#030611">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Yanime">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="assets/yanime-logo.svg">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6344540945881104" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="catalog" aria-label="Catálogo">
+      <header class="brandbar">
+        <img src="assets/yanime-logo.svg" alt="Yanime">
+        <div>
+          <p>Yanime</p>
+          <h2>Anime para descubrir</h2>
+        </div>
+      </header>
+      <nav class="tabs" aria-label="Secciones">
+        <button class="active" type="button">Personal</button>
+        <button type="button">Para ti</button>
+        <button type="button">Nuevo</button>
+        <button type="button">Populares</button>
+        <button type="button">Mi lista</button>
+      </nav>
+      <section id="heroDrama" class="hero-drama" hidden>
+        <div>
+          <span>Destacada</span>
+          <h3 id="heroTitle">Yanime</h3>
+          <p id="heroMeta">Catálogo anime actualizado</p>
+          <button id="heroPlay" type="button">Ver detalle</button>
+        </div>
+      </section>
+      <section id="installAppBanner" class="pwa-install" aria-label="Instalar aplicación">
+        <div>
+          <span>Instala Yanime</span>
+          <h3>Llévala en el cel como aplicación</h3>
+          <p>Agrega Yanime a tu pantalla de inicio y ábrela como app, sin entrar al navegador cada vez.</p>
+        </div>
+        <button id="installPwa" type="button">Instalar aplicación</button>
+      </section>
+      <section id="continueSection" class="continue-section" hidden>
+        <div class="section-heading">
+          <div>
+            <span>Seguir viendo</span>
+            <h3>Continúa donde te quedaste</h3>
+          </div>
+          <button id="clearProgress" type="button">Quitar</button>
+        </div>
+        <button id="continueCard" class="continue-card" type="button">
+          <img id="continueCover" src="assets/yanime-logo.svg" alt="">
+          <div>
+            <strong id="continueTitle">Yanime</strong>
+            <span id="continueMeta">Ep 1 · 0:00 visto</span>
+          </div>
+        </button>
+      </section>
+      <form id="searchForm" class="search">
+        <input id="searchInput" type="search" placeholder="Buscar Naruto, One Piece, romance..." autocomplete="off">
+        <button type="submit">Buscar</button>
+      </form>
+      <div class="feed-tools">
+        <button id="reloadFeed" type="button">Actualizar</button>
+        <span id="status">Cargando anime...</span>
+      </div>
+      <div id="dramaGrid" class="drama-grid"></div>
+      <footer class="site-footer">
+        <a href="privacy.html">Privacidad</a>
+        <a href="terms.html">Términos</a>
+        <a href="contact.html">Contacto</a>
+      </footer>
+    </section>
+  </main>
+  <div id="detailModal" class="modal" hidden>
+    <button id="closeModal" class="modal-backdrop" type="button" aria-label="Cerrar"></button>
+    <section class="detail-sheet" aria-label="Detalle de serie">
+      <button id="modalCloseIcon" class="close-icon" type="button" aria-label="Cerrar">×</button>
+      <div class="detail-cover-wrap">
+        <img id="modalCover" src="assets/yanime-logo.svg" alt="">
+      </div>
+      <div class="detail-content">
+        <span id="modalSource">Yanime</span>
+        <h2 id="modalTitle">Anime</h2>
+        <p id="modalDescription">Ficha lista para explorar.</p>
+        <div class="detail-stats">
+          <strong id="modalEpisodes">0</strong>
+          <span>Episodios</span>
+          <strong>Gratis</strong>
+          <span>Metadata</span>
+        </div>
+        <button id="modalPlay" type="button">Ver tráiler</button>
+      </div>
+    </section>
+  </div>
+  <div id="playerModal" class="player-modal" hidden>
+    <div id="swipeSurface" class="player-surface controls-visible">
+      <video id="player" playsinline poster=""></video>
+      <iframe id="trailerFrame" title="Tráiler de anime" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen hidden></iframe>
+      <div class="tap-zones" aria-hidden="true">
+        <div data-zone="back"></div>
+        <div data-zone="toggle"></div>
+        <div data-zone="forward"></div>
+      </div>
+      <button id="closePlayer" class="player-close player-control" type="button" aria-label="Cerrar">×</button>
+      <div id="seekToast" class="seek-toast" hidden>+10s</div>
+      <div class="swipe-hint player-control">Toca para mostrar controles</div>
+      <div class="episode-overlay player-control">
+        <div>
+          <span id="episodeBadge">Yanime</span>
+          <h1 id="currentTitle">Tu mundo anime</h1>
+          <p id="currentMeta">Catálogo gratuito con fichas, pósters, géneros y tráileres cuando estén disponibles.</p>
+        </div>
+        <button id="playToggle" class="play-toggle" type="button" aria-label="Pausar o reproducir">Ⅱ</button>
+      </div>
+      <div class="player-progress player-control">
+        <div id="progressFill"></div>
+      </div>
+      <div id="adOverlay" class="ad-overlay" hidden>
+        <div class="ad-card">
+          <span>Publicidad</span>
+          <strong id="adTitle">Pausa breve</strong>
+          <p id="adCopy">Sigue explorando anime en un momento.</p>
+          <div id="adsenseSlot" class="adsense-slot"></div>
+          <button id="skipAd" type="button" disabled>Saltar en 8</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="active" type="button">Inicio</button>
+    <button type="button">Anime</button>
+    <button type="button">Top</button>
+    <button type="button">Perfil</button>
+  </nav>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+  <script src="app.js?v=4"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js').catch(function () {});
+    }
+  </script>
+</body>
+</html>

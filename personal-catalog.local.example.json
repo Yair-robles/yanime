@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "id": "anime-local-1",
+      "title": "Anime Local",
+      "originalTitle": "Anime Local",
+      "cover": "assets/yanime-logo.svg",
+      "banner": "assets/yanime-logo.svg",
+      "year": 2026,
+      "status": "Local",
+      "type": "Serie TV",
+      "genres": ["Action"],
+      "description": "Plantilla para reproducir archivos que subas junto con Yanime. Copia este contenido a personal-catalog.json y cambia las rutas por tus archivos.",
+      "episodes": [
+        {
+          "number": 1,
+          "title": "Episodio 1",
+          "videoUrl": "videos/episodio-1.mp4",
+          "cover": "assets/yanime-logo.svg"
+        },
+        {
+          "number": 2,
+          "title": "Episodio 2 HLS",
+          "videoUrl": "videos/episodio-2.m3u8",
+          "cover": "assets/yanime-logo.svg"
+        }
+      ]
+    }
+  ]
+}

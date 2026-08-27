@@ -1,0 +1,9 @@
+{
+  "name": "yanime-pwa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Yanime PWA estatica con catalogo anime desde Jikan",
+  "scripts": {
+    "serve": "npx http-server . -p 8091"
+  }
+}
