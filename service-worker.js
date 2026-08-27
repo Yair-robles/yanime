@@ -1,9 +1,10 @@
-const CACHE_NAME = 'yanime-pwa-v4';
+const CACHE_NAME = 'yanime-pwa-v5';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
-  './app.js?v=4',
+  './streaming-provider.js?v=1',
+  './app.js?v=5',
   './personal-catalog.example.json',
   './personal-catalog.json',
   './manifest.webmanifest',

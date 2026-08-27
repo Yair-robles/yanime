@@ -105,6 +105,7 @@ $publishFiles = @(
   "index.html",
   "styles.css",
   "app.js",
+  "streaming-provider.js",
   "personal-catalog.json",
   "personal-catalog.example.json",
   "personal-catalog.local.example.json",

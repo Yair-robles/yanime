@@ -73,6 +73,7 @@ El script pide la contraseña al momento de subirla para no guardarla dentro del
 - `index.html`: estructura de la app.
 - `styles.css`: estilos responsive.
 - `app.js`: biblioteca personal, conexion a AniList, respaldo Kitsu/Jikan, catalogo local de emergencia, busqueda, detalle, trailers y lista local.
+- `streaming-provider.js`: enchufe para que conectes tu propia API sin tocar `app.js`.
 - `personal-catalog.json`: tu biblioteca privada con episodios reproducibles en MP4 o HLS `.m3u8`.
 - `personal-catalog.example.json`: plantilla para crear mas titulos.
 - `personal-catalog.local.example.json`: plantilla para reproducir archivos dentro de la carpeta `videos/`.
@@ -104,6 +105,20 @@ Formato minimo:
 ```
 
 Tambien acepta streams HLS `.m3u8`.
+
+## Conectar tu API
+
+Edita `streaming-provider.js`. La app ya lo carga antes de `app.js`.
+
+Tu proveedor debe devolver episodios con este formato:
+
+```js
+[
+  { id: "ep-1", number: 1, title: "Episodio 1", videoUrl: "https://..." }
+]
+```
+
+Si primero necesitas resolver el video al dar play, devuelve episodios con `providerId` y completa `resolveEpisode`.
 
 Para archivos locales del mismo hosting, sube tus videos a `videos/` y usa:
 

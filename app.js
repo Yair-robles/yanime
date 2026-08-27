@@ -159,7 +159,8 @@ function normalizeCatalog(items) {
       title: episode.title || `Episodio ${epIndex + 1}`,
       cover: episode.cover || item.cover || item.poster || 'assets/yanime-logo.svg',
       videoUrl: episode.videoUrl || episode.video_url || episode.url || episode.src || '',
-    })).filter((episode) => episode.videoUrl) : [];
+      providerId: episode.providerId || episode.provider_id || episode.episodeId || episode.episode_id || '',
+    })).filter((episode) => episode.videoUrl || episode.providerId) : [];
 
     return {
       id: item.id || `anime-${index + 1}`,
@@ -176,6 +177,8 @@ function normalizeCatalog(items) {
       siteUrl: item.siteUrl || item.site_url || '',
       episodes: item.totalEpisodes || item.total_episodes || episodes.length || 0,
       episodeList: episodes,
+      providerId: item.providerId || item.provider_id || item.externalId || item.external_id || '',
+      searchTitle: item.searchTitle || item.search_title || item.title || '',
     };
   });
 }
@@ -242,12 +245,21 @@ function closeAnimeModal() {
   document.body.classList.remove('modal-open');
 }
 
-function startAnime(anime) {
+async function startAnime(anime) {
   state.selectedAnime = anime;
   state.episodes = anime.episodeList || [];
   state.currentEpisodeIndex = 0;
   saveToList(anime);
   openPlayerModal();
+
+  if (!state.episodes.length) {
+    const providerEpisodes = await loadProviderEpisodes(anime);
+    if (providerEpisodes.length) {
+      state.episodes = providerEpisodes;
+      state.selectedAnime.episodeList = providerEpisodes;
+    }
+  }
+
   if (state.episodes.length) {
     playEpisodeAt(0);
     return;
@@ -262,7 +274,38 @@ function startAnime(anime) {
   }
 }
 
-function playEpisodeAt(index, resumeTime = 0) {
+async function loadProviderEpisodes(anime) {
+  const provider = window.YanimeProvider;
+  if (!provider?.enabled || typeof provider.searchEpisodes !== 'function') {
+    return [];
+  }
+
+  try {
+    setStatus('Cargando episodios desde proveedor...');
+    const episodes = await provider.searchEpisodes(anime);
+    return normalizeProviderEpisodes(episodes, anime);
+  } catch (error) {
+    console.warn('YanimeProvider searchEpisodes fallo:', error);
+    setStatus('El proveedor no entrego episodios.');
+    return [];
+  }
+}
+
+function normalizeProviderEpisodes(episodes, anime) {
+  if (!Array.isArray(episodes)) {
+    return [];
+  }
+  return episodes.map((episode, index) => ({
+    id: episode.id || episode.providerId || `provider-ep-${index + 1}`,
+    providerId: episode.providerId || episode.provider_id || episode.id || '',
+    number: Number(episode.number || episode.episode || index + 1),
+    title: episode.title || `Episodio ${index + 1}`,
+    cover: episode.cover || episode.image || anime.cover || 'assets/yanime-logo.svg',
+    videoUrl: episode.videoUrl || episode.video_url || episode.url || episode.src || '',
+  })).filter((episode) => episode.videoUrl || episode.providerId);
+}
+
+async function playEpisodeAt(index, resumeTime = 0) {
   const episode = state.episodes[index];
   if (!episode) {
     setStatus('No hay mas episodios.');
@@ -273,7 +316,14 @@ function playEpisodeAt(index, resumeTime = 0) {
   els.trailerFrame.hidden = true;
   els.player.hidden = false;
   els.player.poster = episode.cover || state.selectedAnime.cover || '';
-  setVideoSource(episode.videoUrl);
+
+  const resolvedEpisode = await resolveProviderEpisode(episode);
+  if (!resolvedEpisode.videoUrl) {
+    setStatus('No hay videoUrl para este episodio.');
+    return;
+  }
+  setVideoSource(resolvedEpisode.videoUrl);
+
   els.episodeBadge.textContent = `Ep ${episode.number} de ${state.episodes.length}`;
   els.currentTitle.textContent = state.selectedAnime.title;
   els.currentMeta.textContent = episode.title;
@@ -288,6 +338,32 @@ function playEpisodeAt(index, resumeTime = 0) {
   els.player.addEventListener('loadedmetadata', applyResume);
   els.player.play().catch(() => {});
   saveProgress();
+}
+
+async function resolveProviderEpisode(episode) {
+  if (episode.videoUrl) {
+    return episode;
+  }
+
+  const provider = window.YanimeProvider;
+  if (!provider?.enabled || typeof provider.resolveEpisode !== 'function') {
+    return episode;
+  }
+
+  try {
+    setStatus(`Resolviendo episodio ${episode.number}...`);
+    const resolved = await provider.resolveEpisode(episode, state.selectedAnime);
+    const normalized = {
+      ...episode,
+      ...resolved,
+      videoUrl: resolved?.videoUrl || resolved?.video_url || resolved?.url || resolved?.src || '',
+    };
+    state.episodes[state.currentEpisodeIndex] = normalized;
+    return normalized;
+  } catch (error) {
+    console.warn('YanimeProvider resolveEpisode fallo:', error);
+    return episode;
+  }
 }
 
 function setVideoSource(source) {
